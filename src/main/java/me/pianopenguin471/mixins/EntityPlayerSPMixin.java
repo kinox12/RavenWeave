@@ -53,7 +53,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer {
 
 
 //    @Redirect(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;setSprinting(Z)V", ordinal = 2))
-    @Redirect(method = "resetPositionToBB", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;setSprinting(Z)V"))
+    @Redirect(method = "onLivingUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;setSprinting(Z)V"))
     public void onLivingUpdate(EntityPlayerSP entityPlayerSP, boolean sprinting) {
         LivingUpdateEvent event = new LivingUpdateEvent(entityPlayerSP, sprinting);
         EventBus.postEvent(event);
@@ -105,7 +105,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer {
     }
 
 //    @Inject(method = "onLivingUpdate", at = @At("HEAD"), cancellable = true)
-    @Inject(method = "resetPositionToBB", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "onLivingUpdate", at = @At("HEAD"), cancellable = true)
     public void injectSlowdownEvent(final CallbackInfo ci) {
         Minecraft mc = Minecraft.getMinecraft();
         
@@ -252,7 +252,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer {
 
         // TODO: Fix mappings
 //        super.onLivingUpdate();
-        super.resetPositionToBB();
+        super.onLivingUpdate();
 
         if (this.onGround && this.capabilities.isFlying && !mc.playerController.isSpectatorMode()) {
             this.capabilities.isFlying = false;

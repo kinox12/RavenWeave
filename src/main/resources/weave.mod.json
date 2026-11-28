@@ -1,0 +1,38 @@
+{
+  "name": "RavenWeave",
+  "modId": "ravenweave",
+  "namespace": "mcp-named",
+  "entryPoints": [
+    "me.pianopenguin471.RavenWeave"
+  ],
+  "hooks": [
+    "ravenweave.client.hook.GoogleDemapper",
+    "ravenweave.client.hook.EntityPlayerSPHook",
+    "ravenweave.client.hook.EntityRendererHook",
+    "ravenweave.client.hook.RendererLivingEntityHook",
+    "ravenweave.client.hook.finder.Finder$EntityRenderer$getNightVisionBrightness",
+    "ravenweave.client.hook.finder.Finder$Entity$callResetPositionToBB",
+    "ravenweave.client.hook.event.ChatReceivedEventHook",
+    "ravenweave.client.hook.event.ChatSentEventHook",
+    "ravenweave.client.hook.event.EntityListEventAddHook",
+    "ravenweave.client.hook.event.EntityListEventRemoveHook",
+    "ravenweave.client.hook.event.GuiOpenEventHook",
+    "ravenweave.client.hook.event.KeyboardEventHook",
+    "ravenweave.client.hook.event.MouseEventHook",
+    "ravenweave.client.hook.event.PlayerListEventHook",
+    "ravenweave.client.hook.event.RenderGameOverlayHook",
+    "ravenweave.client.hook.event.RenderHandEventHook",
+    "ravenweave.client.hook.event.RenderLivingEventHook",
+    "ravenweave.client.hook.event.RenderWorldEventHook",
+    "ravenweave.client.hook.event.ServerConnectEventHook",
+    "ravenweave.client.hook.event.ShutdownEventHook",
+    "ravenweave.client.hook.event.StartGameEventHook",
+    "ravenweave.client.hook.event.TickEventHook",
+    "ravenweave.client.hook.event.WorldEventHook",
+    "ravenweave.client.hook.event.PacketEventHook"
+  ],
+  "mixinConfigs": [
+    "ravenweave.mixins.json"
+  ],
+  "compiledFor": "1.8.9"
+}

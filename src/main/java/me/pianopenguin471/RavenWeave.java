@@ -9,11 +9,9 @@ import ravenweave.client.Raven;
 import ravenweave.client.event.ShutdownEvent;
 import ravenweave.client.module.Module;
 
-import java.lang.instrument.Instrumentation;
-
 public class RavenWeave implements ModInitializer {
     @Override
-    public void preInit(Instrumentation instrumentation) {
+    public void init() {
         CommandBus.register(new GUICommand());
         EventBus.subscribe(this);
     }
